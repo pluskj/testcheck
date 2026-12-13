@@ -1,0 +1,19 @@
+import type { MetadataRoute } from "next";
+import { VIRAL_TESTS, SITE_URL } from "@/lib/tests";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  return [
+    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${SITE_URL}/about/`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${SITE_URL}/privacy/`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
+    ...VIRAL_TESTS.map((t) => ({
+      url: `${SITE_URL}/test/${t.slug}/`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
+  ];
+}
